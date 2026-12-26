@@ -276,10 +276,10 @@ export default function (pi: ExtensionAPI) {
 			const msg = entry.message;
 			if (msg.role !== "toolResult" || msg.toolName !== "tasks") continue;
 
-			const details = msg.details as TasksDetails | undefined;
+			const details = msg.details as Partial<TasksDetails> | undefined;
 			if (details) {
-				tasks = details.tasks;
-				nextId = details.nextId;
+				tasks = Array.isArray(details.tasks) ? details.tasks : [];
+				nextId = typeof details.nextId === "number" ? details.nextId : 1;
 				listTitle = details.listTitle;
 				listDescription = details.listDescription;
 				if (details.syncState) {
